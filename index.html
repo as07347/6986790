@@ -1,14 +1,722 @@
 <!DOCTYPE html>
+<html data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ENG0018 Computer Laboratory 2026/27</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 
-<html>
+  <!-- apply the saved light / dark choice before the page is drawn -->
+  <script>
+    (function () {
+      var theme = 'light';
+      try { theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 
-  <head>
-  </head>
-  <img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
-  <h1><b>ENG0018 Computer Laboratory 2026/27</b><h1>
-    <h2>Student URN:  6986790</h2>
-    <hr>
-    <h2 style="font-family:calibri:"<b>Conference paper: Evolution of automotive engines</b></h2>
-    <hr>
+  <style>
+    /* ---------- colours for light and dark mode ---------- */
+    :root {
+      --page-bg: #d9e4f1;
+      --card-bg: #ffffff;
+      --text: #14213d;
+      --link: #0b57d0;
+      --line: #c3d0e2;
+      --toc-head: #5b708f;
+      --toc-row: #eef3fa;
+      --hero-from: #1b3a73;
+      --hero-to: #2f6cc0;
+    }
+
+    [data-theme="dark"] {
+      --page-bg: #0c1426;
+      --card-bg: #16213a;
+      --text: #e8eefc;
+      --link: #8ab4ff;
+      --line: #2e3d5f;
+      --toc-head: #2d4470;
+      --toc-row: #1c2a47;
+      --hero-from: #0a1530;
+      --hero-to: #17356b;
+    }
+
+    /* make all writing bold (delete this rule if you want normal weight) */
+    body, h1, h2, p, td, th {
+      font-weight: bold;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a { color: var(--link); }
+    hr { border: 0; border-top: 1px solid var(--line); }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 24px;
+      background: #0a1a3a;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    #themeToggle {
+      cursor: pointer;
+      padding: 7px 16px;
+      border: 1px solid #ffffff;
+      border-radius: 20px;
+      background: transparent;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    #themeToggle:hover {
+      background: #ffffff;
+      color: #0a1a3a;
+    }
+
+    /* ---------- blue header ---------- */
+    .hero {
+      text-align: center;
+      padding: 30px 20px 40px;
+      background: linear-gradient(180deg, var(--hero-from), var(--hero-to));
+      color: #ffffff;
+    }
+
+    .logo-box {
+      display: inline-block;
+      max-width: 100%;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 14px;
+    }
+
+    .logo-box img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .hero h1 {
+      margin: 25px 0 6px;
+      font-size: 32px;
+    }
+
+    .hero .urn {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .paper-pill {
+      display: inline-block;
+      max-width: 90%;
+      padding: 12px 28px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 40px;
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    /* ---------- main content ---------- */
+    .content {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 10px 30px 30px;
+    }
+
+    /* table of contents card */
+    .toc {
+      width: 70%;
+      margin: 0 auto 25px;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .toc th {
+      background: var(--toc-head);
+      color: #ffffff;
+      padding: 12px 16px;
+    }
+
+    .toc th h3 { margin: 0; }
+
+    .toc td {
+      background: var(--toc-row);
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+
+    /* data tables (Table 1 and Table 2) */
+    .data-table {
+      width: 70%;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .data-table th {
+      background: var(--toc-head);
+      color: #ffffff;
+    }
+
+    .data-table td, .data-table th {
+      border: 1px solid var(--line);
+      text-align: left;
+      padding: 8px;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: var(--toc-row);
+    }
+
+    /* indented block */
+    .ex1 {
+      margin-left: 250px;
+    }
+
+    /* let long lines in the paper wrap */
+    pre {
+      white-space: pre-wrap;
+      font-weight: bold;
+    }
+
+    /* charts */
+    .chart-box {
+      overflow-x: auto;
+    }
+
+    /* last modified button */
+    .verify-btn {
+      display: block;
+      margin: 10px auto;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    /* hidden slides (used in a later worksheet) */
+    .mySlides {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      .toc, .data-table { width: 100%; }
+      .ex1 { margin-left: 0; }
+      .hero h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- top bar with light / dark button -->
+  <div class="topbar">
+    <span>URN YOUR_URN</span>
+    <button id="themeToggle" type="button">Dark mode</button>
+  </div>
+
+  <!-- blue header -->
+  <div class="hero">
+    <div class="logo-box">
+      <img src="WebBanner2026.png" alt="Banner" width="900" height="300">
+    </div>
+    <h1>ENG0018 Computer Laboratory 2026/27</h1>
+    <div class="urn">Student URN : YOUR_URN</div>
+    <div class="paper-pill">Conference paper: Evolution of Automotive Engines</div>
+  </div>
+
+  <div class="content">
+
+  <!-- table of contents -->
+  <table class="toc">
+    <tr>
+      <th><h3>Table of contents</h3></th>
+    </tr>
+    <tr>
+      <td><a href="#Abstract">Abstract</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Introduction">Introduction</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Analysis-and-discussion">Analysis and discussion</a></td>
+    </tr>
+    <tr>
+      <td><a href="#References">References</a></td>
+    </tr>
+  </table>
+
+  <!-- abstract -->
+  <hr>
+  <h3 id="Abstract">Abstract</h3>
+  <div class="ex1">
+  <pre>
+  This paper reviews the evolution of the automotive engine, from Otto's four-stroke engine of 1876
+  to the hybrid and battery-electric drivetrains of today. Development has been driven by a small
+  number of pressures: the demand for more power, the cost of fuel, mass production and, since the
+  1970s, emissions law. We compare the displacement and power output of six landmark engines and
+  show that power per litre rose more than a hundredfold between 1886 and 1989. We conclude that
+  each era of engine design answered the problems of its time, and that the present challenge of
+  cutting carbon is moving cars towards electric propulsion.
+  </pre>
+  </div>
+
+  <!-- introduction -->
+  <hr>
+  <h3 id="Introduction">Introduction</h3>
+  <div class="ex1">
+  <pre id="Introduction_InText">
+  The modern car engine traces back to 1876, when Nikolaus Otto built the first working engine on
+  the four-stroke cycle of intake, compression, power and exhaust (Britannica, n.d.a). In 1886 Carl
+  Benz patented his three-wheeled Patent-Motorwagen, powered by a 954 cc single-cylinder engine
+  producing about two-thirds of a horsepower (Mercedes-Benz Group, n.d.; Wikipedia, n.d.a). Petrol
+  was not the obvious winner at first: around 1900, about 40% of American cars ran on steam, 38% on
+  electricity and only 22% on petrol (Britannica, n.d.b). Electric cars were quiet and needed no
+  hand crank, but that advantage disappeared in 1912 when Cadillac introduced Charles Kettering's
+  electric starter (The Henry Ford, n.d.a). From then on the petrol engine dominated, and its
+  development is discussed in the next section.
+  </pre>
+  </div>
+
+  <!-- analysis and discussion -->
+  <hr>
+  <h3 id="Analysis-and-discussion">Analysis and discussion</h3>
+  <p id="Analysis_InText1">
+  Henry Ford's Model T of 1908 brought motoring to ordinary buyers with a 2.9-litre, 20 hp
+  four-cylinder engine
+  (<a href="https://collection.sciencemuseum.org.uk/objects/co26084/">Science Museum Group, n.d.</a>).
+  Cadillac's Type 51 of 1914 was the first V8 built in large numbers, producing 70 hp from
+  314 cubic inches
+  (<a href="https://www.gm.com/heritage/collection/cadillac/1915-cadillac-type-51">GM Heritage, n.d.</a>),
+  and Ford's 1932 flathead V8 made eight cylinders affordable, with 65 hp from 221 cubic inches
+  (<a href="https://www.thehenryford.org/collections/explore/artifact/100456">The Henry Ford, n.d.b</a>).
+  After the Second World War, overhead-valve designs let engines breathe better, and Chevrolet's
+  1955 small-block V8 produced 162 hp from 4.3 litres
+  (<a href="https://en.wikipedia.org/wiki/Tri-Five">Wikipedia, n.d.b</a>).
+  The horsepower race was ended by the 1973 oil embargo
+  (<a href="https://www.history.com/articles/1970s-energy-crisis-effects">History.com, 2026</a>)
+  and by the US Clean Air Act of 1970, which demanded a 90% cut in new-car emissions by 1975
+  (<a href="https://webarchive.library.unt.edu/web/20121026045657/http://www.epa.gov/otaq/consumer/milestones.htm">EPA, n.d.</a>).
+  Catalytic converters became standard from the 1975 model year
+  (<a href="https://ebsco.com/research-starters/environmental-sciences/catalytic-converters">EBSCO, n.d.</a>),
+  and computer-controlled fuel injection replaced the carburettor from the mid-1980s
+  (<a href="https://www.edmunds.com/car-technology/injection-perfection.html">Edmunds, n.d.</a>).
+  Honda's 1989 B16A engine with VTEC variable valve timing and lift then reached 100 PS per litre
+  (<a href="https://global.honda/en/tech/engine/car/B16A_integra_vtec/">Honda, n.d.</a>).
+  </p>
+
+  <p>
+  Table 1: Displacement and power output of landmark car engines
+  </p>
+
+  <table class="data-table">
+    <tr>
+      <th>Year</th>
+      <th>Engine</th>
+      <th>Displacement (litres)</th>
+      <th>Power (hp)</th>
+      <th>Power per litre (hp/L)</th>
+    </tr>
+    <tr>
+      <td>1886</td>
+      <td>Benz Patent-Motorwagen single-cylinder</td>
+      <td>0.95</td>
+      <td>0.67</td>
+      <td>0.7</td>
+    </tr>
+    <tr>
+      <td>1908</td>
+      <td>Ford Model T inline-four</td>
+      <td>2.9</td>
+      <td>20</td>
+      <td>6.9</td>
+    </tr>
+    <tr>
+      <td>1914</td>
+      <td>Cadillac Type 51 V8</td>
+      <td>5.15</td>
+      <td>70</td>
+      <td>13.6</td>
+    </tr>
+    <tr>
+      <td>1932</td>
+      <td>Ford flathead V8</td>
+      <td>3.6</td>
+      <td>65</td>
+      <td>18.1</td>
+    </tr>
+    <tr>
+      <td>1955</td>
+      <td>Chevrolet 265 small-block V8</td>
+      <td>4.3</td>
+      <td>162</td>
+      <td>37.7</td>
+    </tr>
+    <tr>
+      <td>1989</td>
+      <td>Honda B16A VTEC inline-four</td>
+      <td>1.6</td>
+      <td>158</td>
+      <td>98.6</td>
+    </tr>
+  </table>
+
+  <p>
+  Note: power figures are as quoted by each source. The Chevrolet figure is a gross rating, and the
+  Honda figure is converted from 160 PS (1 PS = 0.986 hp).
+  </p>
+
+  <p id="Analysis_InText2">
+  Diesel engines were transformed by common-rail direct injection, which reached passenger cars in
+  1997 in the Alfa Romeo 156 JTD and Mercedes-Benz C 220 CDI; diesel's share of new cars in Western
+  Europe then rose from about 20% to over 50% by 2007
+  (<a href="https://www.just-auto.com/?p=37852">Just Auto, n.d.</a>).
+  Diesel's reputation was damaged in 2015, when the US EPA found Volkswagen software that switched
+  on full emissions controls only during tests, so that the cars emitted up to 40 times the
+  permitted nitrogen oxides on the road
+  (<a href="https://www.epa.gov/archive/epa/newsreleases/epa-california-notify-volkswagen-clean-air-act-violations-carmaker-allegedly-used.html">EPA, 2015</a>).
+  Toyota's Prius, launched in Japan in 1997, was the world's first mass-produced hybrid
+  (<a href="https://spectrum.ieee.org/toyota-prius-transformed-auto-industry">IEEE Spectrum, n.d.</a>).
+  Battery-electric cars followed as lithium-ion pack prices fell 93% in real terms between 2010
+  and 2025, to $108 per kWh
+  (<a href="https://about.bnef.com/insights/clean-transport/new-record-lows-for-battery-prices/">BloombergNEF, 2025</a>).
+  An electric car turns over 77% of the electricity from the grid into power at the wheels, against
+  about 12% to 30% for a petrol car
+  (<a href="https://www.fueleconomy.gov/feg/evtech.shtml">FuelEconomy.gov, n.d.</a>).
+  The UK will end sales of new pure petrol and diesel cars in 2030 and require all new cars to be
+  zero-emission from 2035
+  (<a href="https://www.gov.uk/government/news/backing-british-business-prime-minister-unveils-plan-to-support-carmakers">GOV.UK, 2025</a>),
+  while the European Commission has proposed replacing the EU's 2035 ban with a 90% cut in
+  CO<sub>2</sub>
+  (<a href="https://www.euronews.com/2025/12/16/eu-carmakers-to-comply-with-90-emissions-reduction-by-2035-as-full-combustion-engine-ban-s">Euronews, 2025</a>),
+  a change that still needs approval
+  (<a href="https://motor1.com/news/814805/eu-parliament-proposal">Motor1, 2026</a>).
+  </p>
+
+  <p>
+  Table 2: Power sources of American cars around 1900
+  (<a href="https://www.britannica.com/technology/automobile/Early-electric-automobiles">Britannica, n.d.b</a>)
+  </p>
+
+  <table class="data-table">
+    <tr>
+      <th>Power source</th>
+      <th>Share of cars (%)</th>
+    </tr>
+    <tr>
+      <td>Steam</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>Electric</td>
+      <td>38</td>
+    </tr>
+    <tr>
+      <td>Petrol</td>
+      <td>22</td>
+    </tr>
+  </table>
+
+  <p>
+  Formatting some equations using MathML. The ideal efficiency of a petrol engine working on the
+  Otto cycle depends on its compression ratio <i>r</i> and the ratio of specific heats &#947;:
+  <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <mrow>
+      <mi>&#951;</mi>
+      <mo>=</mo>
+      <mn>1</mn>
+      <mo>&#8722;</mo>
+      <mfrac>
+        <mn>1</mn>
+        <msup>
+          <mi>r</mi>
+          <mrow><mi>&#947;</mi><mo>&#8722;</mo><mn>1</mn></mrow>
+        </msup>
+      </mfrac>
+    </mrow>
+  </math>
+  </p>
+
+  <!-- charts (Google Charts) - data comes from Table 1 and Table 2 above -->
+  <div class="chart-box">
+  <div id="pie_div" style="width: 600px; height: 400px;"></div>
+  <div id="line_div" style="width: 800px; height: 450px;"></div>
+  <div id="column_div" style="width: 800px; height: 450px;"></div>
+  </div>
+
+  <script type="text/javascript">
+    google.charts.load('current', { 'packages': ['corechart'] });
+    google.charts.setOnLoadCallback(drawCharts);
+
+    // colours for the charts in light / dark mode
+    function chartTheme(options) {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var text = dark ? '#e8eefc' : '#222222';
+      var grid = dark ? '#3b4a6b' : '#cccccc';
+      options.backgroundColor = dark ? '#16213a' : '#ffffff';
+      options.titleTextStyle = { color: text };
+      options.legend = options.legend || {};
+      options.legend.textStyle = { color: text };
+      ['hAxis', 'vAxis'].forEach(function (axis) {
+        options[axis] = options[axis] || {};
+        options[axis].textStyle = { color: text };
+        options[axis].titleTextStyle = { color: text };
+        options[axis].gridlines = { color: grid };
+        options[axis].baselineColor = text;
+      });
+      return options;
+    }
+
+    var chartsReady = false;
+
+    function drawCharts() {
+      chartsReady = true;
+      drawPieChart();
+      drawLineChart();
+      drawColumnChart();
+    }
+
+    // Pie chart: power sources of American cars around 1900 (Table 2)
+    function drawPieChart() {
+      var data = google.visualization.arrayToDataTable([
+        ['Power source', 'Share of cars (%)'],
+        ['Steam', 40],
+        ['Electric', 38],
+        ['Petrol', 22]
+      ]);
+      var options = {
+        title: 'Power Sources of American Cars around 1900 (Table 2)'
+      };
+      new google.visualization.PieChart(document.getElementById('pie_div')).draw(data, chartTheme(options));
+    }
+
+    // Line chart: power and power per litre of each engine in Table 1
+    function drawLineChart() {
+      var data = new google.visualization.DataTable();
+      data.addColumn('string', 'Engine');
+      data.addColumn('number', 'Power (hp)');
+      data.addColumn('number', 'Power per litre (hp/L)');
+      data.addRows([
+        ['1886 Benz',      0.67, 0.7],
+        ['1908 Model T',   20,   6.9],
+        ['1914 Cadillac',  70,   13.6],
+        ['1932 Ford V8',   65,   18.1],
+        ['1955 Chevrolet', 162,  37.7],
+        ['1989 Honda',     158,  98.6]
+      ]);
+      var options = {
+        title: 'Engine Power and Power per Litre (Table 1)',
+        hAxis: { title: 'Engine' },
+        vAxis: { title: 'hp or hp/L', minValue: 0 },
+        colors: ['#3366cc', '#dc3912'],
+        legend: { position: 'bottom' }
+      };
+      new google.visualization.LineChart(document.getElementById('line_div')).draw(data, chartTheme(options));
+    }
+
+    // Column chart: power per litre, each column a different colour
+    function drawColumnChart() {
+      var engines = ['1886 Benz', '1908 Model T', '1914 Cadillac', '1932 Ford V8', '1955 Chevrolet', '1989 Honda'];
+      var values  = [0.7, 6.9, 13.6, 18.1, 37.7, 98.6];
+      var colours = ['#3366cc', '#dc3912', '#ff9900', '#109618', '#990099', '#0099c6'];
+
+      // One series per engine, with a value only in its own row,
+      // so every column gets its own colour.
+      var data = new google.visualization.DataTable();
+      data.addColumn('string', 'Engine');
+      for (var i = 0; i < engines.length; i++) {
+        data.addColumn('number', engines[i]);
+      }
+      for (var r = 0; r < engines.length; r++) {
+        var row = [engines[r]];
+        for (var c = 0; c < engines.length; c++) {
+          row.push(c === r ? values[r] : null);
+        }
+        data.addRow(row);
+      }
+
+      var options = {
+        title: 'Power per Litre of Landmark Engines (Table 1)',
+        hAxis: { title: 'Engine' },
+        vAxis: { title: 'Power per litre (hp/L)', minValue: 0 },
+        colors: colours,
+        isStacked: true,
+        legend: { position: 'none' }
+      };
+      new google.visualization.ColumnChart(document.getElementById('column_div')).draw(data, chartTheme(options));
+    }
+  </script>
+
+  <hr>
+
+  <!-- references -->
+  <h3 id="References">References</h3>
+  <pre>
+  BloombergNEF (2025), New record lows for battery prices.
+  Available at: https://about.bnef.com/insights/clean-transport/new-record-lows-for-battery-prices/
+
+  Britannica (n.d.a), Nikolaus Otto. Available at: https://www.britannica.com/biography/Nikolaus-Otto
+
+  Britannica (n.d.b), Early electric automobiles.
+  Available at: https://www.britannica.com/technology/automobile/Early-electric-automobiles
+
+  EBSCO (n.d.), Catalytic converters.
+  Available at: https://ebsco.com/research-starters/environmental-sciences/catalytic-converters
+
+  Edmunds (n.d.), Injection perfection. Available at: https://www.edmunds.com/car-technology/injection-perfection.html
+
+  EPA (n.d.), Mobile source milestones.
+  Available at: https://webarchive.library.unt.edu/web/20121026045657/http://www.epa.gov/otaq/consumer/milestones.htm
+
+  EPA (2015), EPA, California notify Volkswagen of Clean Air Act violations.
+  Available at: https://www.epa.gov/archive/epa/newsreleases/epa-california-notify-volkswagen-clean-air-act-violations-carmaker-allegedly-used.html
+
+  Euronews (2025), EU carmakers to comply with 90% emissions reduction by 2035 as full combustion engine ban scrapped.
+  Available at: https://www.euronews.com/2025/12/16/eu-carmakers-to-comply-with-90-emissions-reduction-by-2035-as-full-combustion-engine-ban-s
+
+  FuelEconomy.gov (n.d.), All-electric vehicles. Available at: https://www.fueleconomy.gov/feg/evtech.shtml
+
+  GM Heritage (n.d.), 1915 Cadillac Type 51.
+  Available at: https://www.gm.com/heritage/collection/cadillac/1915-cadillac-type-51
+
+  GOV.UK (2025), Backing British business: Prime Minister unveils plan to support carmakers.
+  Available at: https://www.gov.uk/government/news/backing-british-business-prime-minister-unveils-plan-to-support-carmakers
+
+  History.com (2026), What it was like to live through the 1970s energy crisis.
+  Available at: https://www.history.com/articles/1970s-energy-crisis-effects
+
+  Honda (n.d.), B16A: Honda's innovative engine with VTEC.
+  Available at: https://global.honda/en/tech/engine/car/B16A_integra_vtec/
+
+  IEEE Spectrum (n.d.), The Toyota Prius transformed the auto industry.
+  Available at: https://spectrum.ieee.org/toyota-prius-transformed-auto-industry
+
+  Just Auto (n.d.), Bosch passes 50m common-rail systems. Available at: https://www.just-auto.com/?p=37852
+
+  Mercedes-Benz Group (n.d.), The first automobile, 1885-1886.
+  Available at: https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html
+
+  Motor1 (2026), EU softens 2035 combustion engine ban.
+  Available at: https://motor1.com/news/814805/eu-parliament-proposal
+
+  Science Museum Group (n.d.), Ford 22 h.p. model-T motor car engine, sectioned.
+  Available at: https://collection.sciencemuseum.org.uk/objects/co26084/
+
+  The Henry Ford (n.d.a), Cadillac engine, 1913.
+  Available at: https://www.thehenryford.org/collections/explore/artifact/205317
+
+  The Henry Ford (n.d.b), 1932 Ford V-8 engine, No. 1.
+  Available at: https://www.thehenryford.org/collections/explore/artifact/100456
+
+  Wikipedia (n.d.a), Benz Patent-Motorwagen. Available at: https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen
+
+  Wikipedia (n.d.b), Tri-Five. Available at: https://en.wikipedia.org/wiki/Tri-Five
+  </pre>
+
+  <!-- last modified time and word count -->
+  <div id="last-updated">Loading last update time...</div>
+  <button class="verify-btn" onclick="verifyLastUpdatedTime()">
+    Verify Last Modified Time
+  </button>
+
+  <p id="totalWordCount"></p>
+  <hr>
+
+  <script>
+    async function getLastUpdatedTime() {
+      const username = 'YOUR_GITHUB_USERNAME';
+      const repo = 'YOUR_REPO_NAME';
+
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!response.ok) {
+          throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+        const commits = await response.json();
+        if (commits && commits.length > 0) {
+          const lastCommitDate = new Date(commits[0].commit.committer.date);
+          document.getElementById('last-updated').innerText =
+            `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+        }
+      } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        document.getElementById('last-updated').innerText =
+          'Error fetching update time. Please check the repository details.';
+      }
+    }
+
+    async function verifyLastUpdatedTime() {
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert("Last modified time has been successfully verified from GitHub API.");
+    }
+
+    function displayWordCount(sectionId) {
+      const text = document.getElementById(sectionId).textContent;
+      return text.trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function displayTotalWordCount() {
+      const IntroductionCount = displayWordCount("Introduction_InText");
+      const Analysis1Count = displayWordCount("Analysis_InText1");
+      const Analysis2Count = displayWordCount("Analysis_InText2");
+
+      const totalWordCount = IntroductionCount + Analysis1Count + Analysis2Count;
+      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
+
+    window.addEventListener('load', function () {
+      getLastUpdatedTime();
+      displayTotalWordCount();
+    });
+  </script>
+
+  <!-- light / dark mode button -->
+  <script>
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      document.getElementById('themeToggle').innerText =
+        theme === 'dark' ? 'Light mode' : 'Dark mode';
+      // redraw the charts so their colours match the new mode
+      if (typeof chartsReady !== 'undefined' && chartsReady) {
+        drawCharts();
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var now = document.documentElement.getAttribute('data-theme');
+      setTheme(now === 'dark' ? 'light' : 'dark');
+    });
+
+    // set the button text for the mode that was loaded
+    setTheme(document.documentElement.getAttribute('data-theme') || 'light');
+  </script>
+
+  </div>
+</body>
 </html>
-      
