@@ -204,6 +204,37 @@
       overflow-x: auto;
     }
 
+    /* presentation video and audio players */
+    .media-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      padding: 16px 20px 20px;
+      margin: 15px 0 25px;
+    }
+
+    .media-card h4 { margin-top: 0; }
+
+    .media-card video {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      border-radius: 8px;
+      background: #000000;
+    }
+
+    .media-card audio {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .media-note {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
     /* last modified button */
     .verify-btn {
       display: block;
@@ -261,6 +292,9 @@
     </tr>
     <tr>
       <td><a href="#Conclusion">Conclusion</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Presentation">Presentation (video and audio)</a></td>
     </tr>
     <tr>
       <td><a href="#References">References</a></td>
@@ -723,6 +757,34 @@
   car engines are becoming the preferred technology, car engines powered by the combustion of fuel
   are likely to be on the road for many more years to come.
   </p>
+
+  <!-- presentation: video and audio recording -->
+  <hr>
+  <h3 id="Presentation">Presentation</h3>
+
+  <p>
+  A 5-minute recorded presentation summarising this article: The Evolution of Automotive Engines.
+  </p>
+
+  <div class="media-card">
+    <h4>Video: slides with narration</h4>
+    <video controls preload="metadata">
+      <source src="presentation-video.mp4" type="video/mp4">
+      Your browser cannot play this video.
+      <a href="presentation-video.mp4">Download the video</a> instead.
+    </video>
+    <p class="media-note">Length: 4 min 43 s</p>
+  </div>
+
+  <div class="media-card">
+    <h4>Audio recording</h4>
+    <audio controls preload="metadata">
+      <source src="presentation-audio.mp3" type="audio/mpeg">
+      Your browser cannot play this audio.
+      <a href="presentation-audio.mp3">Download the audio</a> instead.
+    </audio>
+    <p class="media-note">Length: 4 min 43 s</p>
+  </div>
 
   <hr>
 
